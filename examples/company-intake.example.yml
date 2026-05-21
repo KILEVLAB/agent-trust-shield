@@ -1,0 +1,50 @@
+company:
+  name: "Example Company"
+  industry: "real estate / ecommerce / agency / SaaS"
+  jurisdictions:
+    - "Indonesia"
+    - "United States"
+
+server:
+  known: false
+  type: "unknown"
+  hosting_provider: "unknown"
+  admin_panel: "unknown"
+  public_domains:
+    - "example.com"
+  known_public_ports:
+    - 80
+    - 443
+
+ai_agents:
+  - name: "ops-agent"
+    purpose: "Operations support"
+    tools:
+      - "read_docs"
+      - "draft_email"
+    data_sources:
+      - "Google Drive"
+      - "Gmail"
+
+sensitive_data:
+  financials: true
+  customer_data: true
+  contracts: true
+  tax_records: true
+  source_code: true
+  credentials: true
+
+external_providers:
+  - name: "OpenAI"
+    data_sent: "prompts and tool context"
+    retention_policy_known: false
+  - name: "Google Workspace"
+    data_sent: "documents and email"
+    retention_policy_known: true
+
+risk_tolerance:
+  allow_external_ai_processing_of_confidential_data: false
+  require_human_approval_for_external_sends: true
+  require_human_approval_for_production_changes: true
+  require_human_approval_for_deletes: true
+

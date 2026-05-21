@@ -1,0 +1,65 @@
+policy_name: "Example Agent Access Policy"
+owner: "Company Owner"
+review_cycle: "monthly"
+
+agent:
+  name: "example-agent"
+  purpose: "Describe the business task this agent performs."
+  environment: "local | server | SaaS | mixed"
+
+data_access:
+  allowed:
+    - source: "public website"
+      classification: "public"
+      access: "read"
+    - source: "approved project folder"
+      classification: "internal"
+      access: "read"
+  approval_required:
+    - classification: "confidential"
+      reason: "Commercially sensitive."
+  forbidden:
+    - classification: "restricted"
+      reason: "Secrets and regulated data are blocked by default."
+
+tools:
+  allowed:
+    - name: "read_files"
+      mode: "read_only"
+    - name: "search_docs"
+      mode: "read_only"
+  approval_required:
+    - name: "send_email"
+      reason: "External communication."
+    - name: "deploy"
+      reason: "Production change."
+    - name: "delete_files"
+      reason: "Destructive action."
+  forbidden:
+    - name: "read_private_keys"
+    - name: "print_secret_values"
+
+logging:
+  store_prompts: false
+  store_tool_outputs: "redacted"
+  retention_days: 30
+  redact:
+    - "api_keys"
+    - "passwords"
+    - "private_keys"
+    - "payment_credentials"
+    - "tax_identifiers"
+
+human_approval_required_for:
+  - "external_send"
+  - "delete"
+  - "production_deploy"
+  - "credential_change"
+  - "access_grant"
+  - "payment_or_budget_change"
+  - "restricted_data_access"
+
+revocation:
+  owner: "Security/Admin Owner"
+  method: "Disable token, remove SSH key, revoke OAuth grant, or disable user."
+

@@ -1,0 +1,37 @@
+levels:
+  public:
+    description: "Approved for public release."
+    agent_default: "allowed"
+    examples:
+      - "published website copy"
+      - "public documentation"
+      - "public product descriptions"
+
+  internal:
+    description: "Company-only operational data."
+    agent_default: "allowed_with_scope"
+    examples:
+      - "internal SOPs"
+      - "non-sensitive project notes"
+      - "task lists"
+
+  confidential:
+    description: "Commercially sensitive or private business data."
+    agent_default: "human_approval_required"
+    examples:
+      - "financial reports"
+      - "client contracts"
+      - "customer lists"
+      - "private strategy"
+
+  restricted:
+    description: "Secrets, credentials, regulated data, or critical legal/financial data."
+    agent_default: "blocked_by_default"
+    examples:
+      - "API keys"
+      - "SSH private keys"
+      - "database passwords"
+      - "payment provider credentials"
+      - "tax records"
+      - "identity documents"
+
