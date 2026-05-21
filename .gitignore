@@ -4,5 +4,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.deploy_keys/
 reports/*
 !reports/.gitkeep
